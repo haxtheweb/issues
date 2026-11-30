@@ -4,11 +4,12 @@ This repository contains tools for managing and searching through all GitHub iss
 
 ## Quick Stats
 
-- **Total Issues**: 3,348 (as of 2026-11-17)
-- **Open Issues**: 141
-- **Closed Issues**: 3,207
-- **Issue Range**: #1 to #3361
-- **Pace (closed vs opened)**: last 7 days 100 closed / 83 opened; last 30 days 220 closed / 201 opened; 2026 YTD 904 closed / 833 opened. See [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md) for the all-time monthly trend, label breakdowns, and issue-level sourcing.
+- **Total Issues**: 3,419 (as of 2026-11-30)
+- **Open Issues**: 87
+- **Closed Issues**: 3,332
+- **Issue Range**: #1 to #3434
+- **Pace (closed vs opened)**: last 7 days 72 closed / 40 opened; last 30 days 283 closed / 224 opened; 2026 YTD 1,029 closed / 904 opened. See [reports/2026-11-30-issue-pace.md](reports/2026-11-30-issue-pace.md) for the all-time monthly trend, label breakdowns, and issue-level sourcing. Earlier snapshot: [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md).
+- **Trend**: November 2026 is the strongest month on record (283 closed / 224 opened; previous best close month was 128 in 2023-05). Open backlog fell from 141 on 2026-11-17 to 87, and the closure rate rose from 95.8% to 97.5%.
 
 ## Tools Available
 
@@ -122,23 +123,23 @@ Run the fetch script periodically to update your local cache:
 
 ## Performance Notes
 
-- Initial fetch takes ~30-60 seconds for 3,300+ issues
+- Initial fetch takes ~30-60 seconds for 3,400+ issues
 - Local searches are nearly instantaneous
 - All issue text is included for full-text search capabilities
 - Data is stored efficiently as JSON for fast processing with `jq`
 
 ## Top Contributors
 
-1. **btopro** - 2,829 issues (84.4%)
+1. **btopro** - 2,898 issues (84.8%)
 2. **nikkimk** - 75 issues
 3. **Peter12G** - 58 issues
-4. **WilliamMRose** - 42 issues
+4. **WilliamMRose** - 43 issues
 5. **rickhumphries** - 37 issues
 
 ## Most Common Labels
 
 1. **HAX Lab ♎+🃏+🔥 > 💸** - 272 issues
-2. **Features/Enhancements** - 237 issues
-3. **API / Backend** - 201 issues
-4. **UI / UX / Design System** - 178 issues
-5. **HAX Core** - 173 issues
+2. **Features/Enhancements** - 254 issues
+3. **API / Backend** - 206 issues
+4. **UI / UX / Design System** - 189 issues
+5. **HAX Core** - 178 issues
