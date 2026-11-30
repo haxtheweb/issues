@@ -1,18 +1,18 @@
 # Issue pace report - 2026-11-30
 
-Closed-vs-opened pace for haxtheweb/issues, generated from the local issue cache refreshed on 2026-11-30 (`./fetch_issues.sh` plus a `gh issue list --json closedAt` pull for close dates). All 3,419 issues (#1-#3434) are covered.
+Closed-vs-opened pace for haxtheweb/issues, generated from the local issue cache refreshed on 2026-11-30 (`./fetch_issues.sh`, which includes close dates). All 3,419 issues (#1-#3434) are covered.
 
 ## Headline pace
 
 | Window | Closed | Opened | Net backlog change |
 | --- | --- | --- | --- |
-| Last 7 days | 72 | 40 | -32 |
-| Last 30 days | 283 | 224 | -59 |
-| Last 90 days | 482 | 415 | -67 |
-| 2026 year to date | 1,029 | 904 | -125 |
-| All time | 3,332 | 3,419 | 87 still open |
+| Last 7 days | 74 | 40 | -34 |
+| Last 30 days | 285 | 224 | -61 |
+| Last 90 days | 484 | 415 | -69 |
+| 2026 year to date | 1,031 | 904 | -127 |
+| All time | 3,334 | 3,419 | 85 still open |
 
-All-time closure rate: 97.5% (3,332 of 3,419 issues closed). November 2026 is the strongest month on record for both columns - 283 closed and 224 opened, against a previous best close month of 128 (2023-05). The open backlog fell from 141 on 2026-11-17 to 87.
+All-time closure rate: 97.5% (3,334 of 3,419 issues closed). November 2026 is the strongest month on record for both columns - 285 closed and 224 opened, against a previous best close month of 128 (2023-05). The open backlog fell from 141 on 2026-11-17 to 85.
 
 ## 2026 monthly trend
 
@@ -28,7 +28,7 @@ All-time closure rate: 97.5% (3,332 of 3,419 issues closed). November 2026 is th
 | 2026-08 | 62 | 23 | -39 |
 | 2026-09 | 83 | 101 | 18 |
 | 2026-10 | 108 | 98 | -10 |
-| 2026-11 | 224 | 283 | 59 |
+| 2026-11 | 224 | 285 | 61 |
 
 Note: 2026-11 is a partial month (first 30 days).
 
@@ -145,16 +145,16 @@ Note: 2026-11 is a partial month (first 30 days).
 | 2026-08 | 62 | 23 | -39 |
 | 2026-09 | 83 | 101 | 18 |
 | 2026-10 | 108 | 98 | -10 |
-| 2026-11 | 224 | 283 | 59 |
+| 2026-11 | 224 | 285 | 61 |
 
 ## What closed recently, by label
 
-### Last 30 days (283 closed)
+### Last 30 days (285 closed)
 
 | Count | Label |
 | --- | --- |
 | 63 | Features/Enhancements |
-| 48 | UI / UX / Design System |
+| 50 | UI / UX / Design System |
 | 37 | HAX Core |
 | 20 | API / Backend |
 | 17 | Plan Created |
@@ -175,17 +175,17 @@ Note: 2026-11 is a partial month (first 30 days).
 | 4 | a11y |
 | 4 | Good first issue |
 | 3 | goggles |
-| 2 | Design Challenge |
+| 3 | Design Challenge |
 | 2 | Configuration Management |
 | 1 | i18n |
 | 1 | Could you patent the sun? |
 
-### Last 7 days (72 closed)
+### Last 7 days (74 closed)
 
 | Count | Label |
 | --- | --- |
 | 19 | Features/Enhancements |
-| 14 | UI / UX / Design System |
+| 16 | UI / UX / Design System |
 | 12 | HAX Core |
 | 8 | Bugs |
 | 7 | DevOps / Tooling |
@@ -205,11 +205,14 @@ Note: 2026-11 is a partial month (first 30 days).
 | 2 | API / Backend |
 | 2 | AI Features |
 | 1 | i18n |
+| 1 | Design Challenge |
 
 ## Issue-level sourcing: closed in the last 30 days
 
 Sorted newest first. These are the citable references for weekly posts and PRAW reporting about platform improvements.
 
+- [#3433](https://github.com/haxtheweb/issues/issues/3433) - Make page details obvious when entering edit mode (reveal, frame, one-time callout, top bar button) - closed 2026-11-30 - UI / UX / Design System
+- [#2952](https://github.com/haxtheweb/issues/issues/2952) - Dedicated page details button which would modal up the metadata of the active page - closed 2026-11-30 - UI / UX / Design System, Design Challenge
 - [#3425](https://github.com/haxtheweb/issues/issues/3425) - [praw] [ecosystem-growth] Connect Contributors and the ecosystem web both ways; Watch HAX grow - closed 2026-11-30
 - [#3427](https://github.com/haxtheweb/issues/issues/3427) - [haxcms-nodejs][haxcms-php][create] Static HAX sites only work at the domain root on most hosts: set the base path at publish time - closed 2026-11-30
 - [#3432](https://github.com/haxtheweb/issues/issues/3432) - Accessibility audit: HAX network sites (Nov 2026) - closed 2026-11-30

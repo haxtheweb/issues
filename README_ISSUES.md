@@ -5,11 +5,11 @@ This repository contains tools for managing and searching through all GitHub iss
 ## Quick Stats
 
 - **Total Issues**: 3,419 (as of 2026-11-30)
-- **Open Issues**: 87
-- **Closed Issues**: 3,332
+- **Open Issues**: 85
+- **Closed Issues**: 3,334
 - **Issue Range**: #1 to #3434
-- **Pace (closed vs opened)**: last 7 days 72 closed / 40 opened; last 30 days 283 closed / 224 opened; 2026 YTD 1,029 closed / 904 opened. See [reports/2026-11-30-issue-pace.md](reports/2026-11-30-issue-pace.md) for the all-time monthly trend, label breakdowns, and issue-level sourcing. Earlier snapshot: [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md).
-- **Trend**: November 2026 is the strongest month on record (283 closed / 224 opened; previous best close month was 128 in 2023-05). Open backlog fell from 141 on 2026-11-17 to 87, and the closure rate rose from 95.8% to 97.5%.
+- **Pace (closed vs opened)**: last 7 days 74 closed / 40 opened; last 30 days 285 closed / 224 opened; 2026 YTD 1,031 closed / 904 opened. See [reports/2026-11-30-issue-pace.md](reports/2026-11-30-issue-pace.md) for the all-time monthly trend, label breakdowns, and issue-level sourcing. Earlier snapshot: [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md).
+- **Trend**: November 2026 is the strongest month on record (285 closed / 224 opened; previous best close month was 128 in 2023-05). Open backlog fell from 141 on 2026-11-17 to 85, and the closure rate rose from 95.8% to 97.5%.
 
 ## Tools Available
 
@@ -73,6 +73,7 @@ Each issue contains:
 - `state` - "OPEN" or "CLOSED"
 - `author` - Author information
 - `createdAt`/`updatedAt` - Timestamps
+- `closedAt` - Close timestamp (null while open); used for the pace reports in `reports/`
 - `labels` - Array of labels
 - `assignees` - Array of assignees
 - `url` - GitHub URL

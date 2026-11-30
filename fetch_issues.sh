@@ -53,7 +53,7 @@ fetch_all_issues() {
         --repo "${REPO}" \
         --state all \
         --limit 5000 \
-        --json number,title,body,state,author,createdAt,updatedAt,labels,assignees,url \
+        --json number,title,body,state,author,createdAt,updatedAt,closedAt,labels,assignees,url \
         > "${filename}" 2>/dev/null || {
         
         echo "⚠️  Command may have timed out or been interrupted"
