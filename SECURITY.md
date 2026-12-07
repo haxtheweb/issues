@@ -7,7 +7,7 @@ Repository-level `SECURITY.md` files should point back to this policy.
 
 ## Scope
 
-This policy applies to all HAX ecosystem repositories under `haxtheweb/*`, including `webcomponents`, `haxcms-php`, `haxcms-nodejs`, `create`, and `open-apis`.
+This policy applies to all HAX ecosystem repositories under `haxtheweb/*`, including `webcomponents`, `haxcms-php`, `haxcms-nodejs`, `create`, `haxcms-browser`, `haxcms-desktop`, `haxcms-mcp`, and `praw`.
 
 ## Supported versions
 
