@@ -11,12 +11,11 @@ This policy applies to all HAX ecosystem repositories under `haxtheweb/*`, inclu
 
 ## Supported versions
 
-Security fixes are prioritized for:
+HAX is evergreen: the project supports only the latest release. Fixes land on the default branch of each repository and ship in the next patch release (for example 26.12.1, 26.12.2). The policy is tracked in https://github.com/haxtheweb/issues/issues/3469.
 
-- the default branch of each repository
-- the latest stable release line(s)
-
-Older releases may receive upgrade guidance instead of backported patches.
+- **Front end:** the public CDN always serves the latest build, so sites that load HAX through it get front-end security fixes without republishing. Sites on a frozen CDN path, or that bundle their own copy, need to rebuild; the advisory says so.
+- **Backends (haxcms-nodejs, haxcms-php):** long-term support for an older release comes from service providers, not the project. The project supports them with patch releases, published advisories and a backport path.
+- **Content** made with HAX since 2020 keeps working: the front-end API of authorable elements doesn't change, so content needs no long-term support.
 
 ## Reporting a vulnerability
 
