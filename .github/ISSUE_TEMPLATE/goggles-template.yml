@@ -1,0 +1,47 @@
+---
+# Opened prefilled by the goggles in HAXcms (haxcms-goggles), Flag lens,
+# "Make it a template" (haxtheweb/issues#3499).
+# The goggles fill fields by id through the link, so keep these ids stable:
+# description, element, context, markup, replay.
+# The title starts with the element tag in backticks so a title search finds
+# every report about that element.
+name: "🥽 Goggles: Make this a template"
+description: "Filed from the goggles' Flag lens: a piece someone would like to reuse, suggested as a template anyone can insert."
+labels: ["goggles", "Features/Enhancements"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Already suggested?** Search open issues for the element's tag and add a 👍 there instead of filing a duplicate.
+  - type: textarea
+    id: description
+    attributes:
+      label: "What it's for"
+      description: "What is this piece for, and when would someone reach for it? Any language is fine."
+    validations:
+      required: true
+  - type: textarea
+    id: element
+    attributes:
+      label: Element
+      description: Tag, source file and the pointer to the exact element (filled in by the goggles)
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Page, theme, design system, build, language and viewport (filled in by the goggles)
+  - type: textarea
+    id: markup
+    attributes:
+      label: Markup
+      description: The piece's HTML, the start of the template, with the site's own files swapped for placeholders. If the goggles said it was too long for the link, paste it here.
+  - type: textarea
+    id: replay
+    attributes:
+      label: Replay
+      description: A packed replay bundle so the piece can be opened on a scratch site. If the goggles said it was too big for the link, drag the downloaded replay file in here.
+  - type: markdown
+    attributes:
+      value: |
+        ### Want to build the template yourself?
+        Select the blocks in the editor's Outline tab and choose **Save as template**, then share it here. Start with the HAX contributor onboarding at [lab.hax.cloud](https://lab.hax.cloud).
