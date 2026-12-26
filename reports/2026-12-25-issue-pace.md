@@ -290,7 +290,7 @@ Sorted newest first. These are the citable references for weekly posts and PRAW 
 - [#3176](https://github.com/haxtheweb/issues/issues/3176) - HAX plugin architecture: specification and decision log - closed 2026-12-23 - API / Backend, Features/Enhancements, Developer Experience, Pillars / Values, Plan Created
 - [#2474](https://github.com/haxtheweb/issues/issues/2474) - user data storage specific to site apps - closed 2026-12-23 - Community, HAX Integrations, API / Backend, Features/Enhancements, HAX Core, Performance & Security, Research / Ideas, Pillars / Values, Plan Created
 - [#3548](https://github.com/haxtheweb/issues/issues/3548) - [haxcms] Rename a site (change its folder / address) safely from the workbench - closed 2026-12-23 - API / Backend, Features/Enhancements, UI / UX / Design System, Quality Assurance
-- [#3494](https://github.com/haxtheweb/issues/issues/3494) - [kit] Cyber labs: who hosts the lab origin, the lab manifest rules, and getting <cyber-lab> and <lab-embed> into Make - closed 2026-12-23
+- [#3494](https://github.com/haxtheweb/issues/issues/3494) - [kit] Cyber labs: who hosts the lab origin, the lab manifest rules, and getting &lt;cyber-lab> and &lt;lab-embed> into Make - closed 2026-12-23
 - [#3506](https://github.com/haxtheweb/issues/issues/3506) - [haxcms] Site Settings › Plugins: turn plugins on or off per site, enable choices and settings (HAXiam hides them on the Workbench) - closed 2026-12-22 - Features/Enhancements, UI / UX / Design System
 - [#3535](https://github.com/haxtheweb/issues/issues/3535) - [haxcms] Network bar: a visible site setting instead of a hidden theme variable - closed 2026-12-22
 - [#3517](https://github.com/haxtheweb/issues/issues/3517) - [haxcms-plugins] Save plugin-declared entities to their store (glossary terms vanish after the request) - closed 2026-12-22 - API / Backend
@@ -404,7 +404,7 @@ Sorted newest first. These are the citable references for weekly posts and PRAW 
 - [#3445](https://github.com/haxtheweb/issues/issues/3445) - Front end: static 404 shows home, inconsistent document.title, themes show machine name, haxma skip link - closed 2026-12-01
 - [#3444](https://github.com/haxtheweb/issues/issues/3444) - CLI: items-import indent, --cdn ./ without build, draft sources in static output, export location - closed 2026-12-01
 - [#3038](https://github.com/haxtheweb/issues/issues/3038) - Video installing on traditional hosting using new installer - closed 2026-12-01
-- [#2648](https://github.com/haxtheweb/issues/issues/2648) - <forumula-editor> component - closed 2026-12-01 - Community, Features/Enhancements, UI / UX / Design System, HAX Core, Help Wanted
+- [#2648](https://github.com/haxtheweb/issues/issues/2648) - &lt;forumula-editor> component - closed 2026-12-01 - Community, Features/Enhancements, UI / UX / Design System, HAX Core, Help Wanted
 - [#3406](https://github.com/haxtheweb/issues/issues/3406) - [webcomponents][haxcms-nodejs] SSR output size: emit shared DDD styles once per page (follow-up to #3161) - closed 2026-12-01 - Features/Enhancements, HAX Core, Performance & Security
 - [#3439](https://github.com/haxtheweb/issues/issues/3439) - [haxcms-nodejs][haxcms-php][create] Pages made by createNode / items-import never get ddd-hero framing or simple-img files - closed 2026-12-01
 - [#3441](https://github.com/haxtheweb/issues/issues/3441) - [haxcms-elements] site-top-menu keeps the indicator on the previous page when the active page is hidden from the menu - closed 2026-12-01
