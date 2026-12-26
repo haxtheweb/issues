@@ -1,0 +1,81 @@
+name: monthly-issue-pace
+
+# Monthly issue pace report. Plain scripting, no AI: on the 1st,
+# scripts/issue-pace.mjs counts the issues opened and closed through the end
+# of last month, writes reports/<date>-issue-pace.md and the Quick Stats block
+# of README_ISSUES.md, and this workflow opens one pull request with those two
+# files. It never merges, and it never closes, labels or edits an issue.
+#
+# Opening the pull request needs "Allow GitHub Actions to create and approve
+# pull requests" in Settings > Actions > General. Without it the branch is
+# still pushed, and the job summary links to where a person can open it.
+#
+# The commit is made through the API so GitHub signs it (Verified). Pull
+# requests that touch the script or this file only run the report as a check.
+on:
+  schedule:
+    - cron: "17 9 1 * *" # the 1st, 4:17 AM America/New_York (EST); 5:17 AM during EDT
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only write the report to the job summary; open no pull request"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - scripts/issue-pace.mjs
+      - .github/workflows/monthly-issue-pace.yml
+permissions:
+  contents: read
+concurrency:
+  group: monthly-issue-pace-${{ github.event_name == 'pull_request' && github.ref || 'report' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    name: Report dry run
+    if: github.event_name == 'pull_request' || inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Build the report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/issue-pace.mjs --last-month --dry-run > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+  report:
+    name: Report pull request
+    if: github.event_name != 'pull_request' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the report branch
+      issues: read
+      pull-requests: write # the one pull request
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Build the report and open the pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: bash scripts/issue-pace-pr.sh

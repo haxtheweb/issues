@@ -80,6 +80,7 @@ This repository also ships tools for working with the issue data locally.
 
 - **`fetch_issues.sh`** — downloads all issues (open + closed) via the GitHub CLI into a local JSON cache under `issues_data/`.
 - **`query_issues.sh`** — search and filter the local cache: stats, keyword search, by number/state/author/label, and recent issues.
+- **`scripts/issue-pace.mjs`** — writes the dated pace report in `reports/` and the Quick Stats in `README_ISSUES.md`. A workflow runs it on the 1st of each month and opens a pull request.
 
 ```bash
 # Pull the latest issues locally
@@ -90,6 +91,9 @@ This repository also ships tools for working with the issue data locally.
 ./query_issues.sh search "accessibility"
 ./query_issues.sh label bug
 ./query_issues.sh recent 20
+
+# Write today's pace report
+node scripts/issue-pace.mjs
 ```
 
 See [README_ISSUES.md](/README_ISSUES.md) for full usage details.
