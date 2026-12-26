@@ -4,12 +4,14 @@ This repository contains tools for managing and searching through all GitHub iss
 
 ## Quick Stats
 
+<!-- issue-stats:start (written by scripts/issue-pace.mjs) -->
 - **Total Issues**: 3,552 (as of 2026-12-25)
 - **Open Issues**: 67
 - **Closed Issues**: 3,485
 - **Issue Range**: #1 to #3570
 - **Pace (closed vs opened)**: last 7 days 42 closed / 20 opened; last 30 days 190 closed / 164 opened; 2026 YTD 1,182 closed / 1,037 opened. See [reports/2026-12-25-issue-pace.md](reports/2026-12-25-issue-pace.md) for yearly and monthly trends, label breakdowns, and issue-level sourcing. Earlier snapshots: [reports/2026-11-30-issue-pace.md](reports/2026-11-30-issue-pace.md), [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md).
 - **Trend**: November 2026 is the strongest month on record (288 closed / 228 opened) and December to date is second for closes (148 closed / 129 opened). Open backlog fell from 85 on 2026-11-30 to 67, and the closure rate rose from 97.5% to 98.1%.
+<!-- issue-stats:end -->
 
 ## Tools Available
 
@@ -63,6 +65,26 @@ Query and search through locally cached issues.
 # Filter by label
 ./query_issues.sh label bug
 ```
+
+### 3. `scripts/issue-pace.mjs` - Issue Pace Report
+
+Counts issues opened and closed by window, year, month and label. Writes `reports/<date>-issue-pace.md` and the Quick Stats block above, which is generated, so don't edit it by hand. Needs Node.js 22 or later and nothing else.
+
+```bash
+# Fetch the issues and write today's report
+node scripts/issue-pace.mjs
+
+# Use the cache from ./fetch_issues.sh instead of fetching
+node scripts/issue-pace.mjs --cached
+
+# Report through the end of last month
+node scripts/issue-pace.mjs --last-month
+
+# Report as of a past moment, printed instead of written
+node scripts/issue-pace.mjs --as-of 2026-11-30T19:42:00Z --dry-run
+```
+
+The `monthly-issue-pace` workflow runs `--last-month` on the 1st of each month and opens a pull request with the result. It can also be started by hand from the Actions tab. It needs "Allow GitHub Actions to create and approve pull requests" turned on in the repository's Settings > Actions > General.
 
 ## Data Structure
 
