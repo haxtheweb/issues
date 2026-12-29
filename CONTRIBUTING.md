@@ -20,7 +20,7 @@ HAX is an ecosystem of many repos. The core three below are what you clone to ge
 - **webcomponents** — the heart of HAX: a monorepo of 250+ LitElement web components, themes, and the DDD design system. This is where most component work happens.
 - **create** (`@haxtheweb/create`) — the `hax` CLI for scaffolding web components and HAXsites and managing the dev workflow.
 - **haxcms-php** *(optional)* — the PHP backend for HAXcms; same capabilities, different stack (PHP 8.3+ / Apache). For those who prefer the PHP stack.
-- **docs** — the official documentation site (a HAXcms site itself), at [haxtheweb.org](https://haxtheweb.org/).
+- **haxtheweb.org** — the official documentation site (a HAXcms site itself), at [haxtheweb.org](https://haxtheweb.org/).
 - **issues** — this repo. The unified issue queue for the entire ecosystem, plus this onboarding doc.
 - **hax11ty**, **json-outline-schema**, **hax-schema** — supporting repos (11ty integration, content schema, HAX property schema).
 
@@ -28,8 +28,8 @@ HAX is an ecosystem of many repos. The core three below are what you clone to ge
 
 - **OS**: macOS or Linux need nothing special. **Windows** developers should use **WSL 2 with Ubuntu** (open WSL in the Microsoft Store and select Install/Update, or run `wsl --update` in PowerShell). Some Windows editions ship an outdated WSL 2.
 - **Git** and a **GitHub account** (you'll fork repos and open pull requests).
-- **Node.js 22 or higher**. We recommend **fnm** as a cross-platform Node version manager (`fnm install --lts --use`). nvm works too.
-- **npm** (ships with Node) and **yarn** (`npm install -g yarn`) — the webcomponents monorepo uses yarn; the other repos use npm.
+- **Node.js 26**, the latest LTS. The webcomponents monorepo only installs on it (`yarn install` stops on any other version); the other repos also accept 22 and 24. We recommend **fnm** as a cross-platform Node version manager (`fnm install --lts --use` gets 26). nvm works too.
+- **npm** (ships with Node) and **yarn** (`npm install -g yarn`) — webcomponents and haxcms-nodejs install with yarn (each has a `yarn.lock`); the other repos use npm.
 - **Windows extra**: enable **Developer Mode** (Windows Settings → For developers → Developer Mode) so symlinks work without running as Administrator. The webcomponents monorepo uses symlinks to emulate a live HAXsite locally.
 
 ## haxcms-nodejs
@@ -47,10 +47,12 @@ git remote add upstream https://github.com/haxtheweb/haxcms-nodejs.git
 
 **Install and start:**
 ```bash
-npm install
+yarn install
 npm start
 ```
-Visit http://localhost:3000 (it usually opens automatically). You should see the HAXcms interface load. That confirms the backend is running.
+Visit http://localhost:3000 (it usually opens automatically). You should see the HAXcms sign-in page. That confirms the backend is running.
+
+**Sign in:** the first start creates an `admin` user with a random password and prints it in the terminal. It is also saved in `~/.haxcmsconfig/.initial-admin-password`; sign in, change the password, then delete that file.
 
 ## webcomponents
 
@@ -94,12 +96,14 @@ git remote add upstream https://github.com/haxtheweb/create.git
 npm install
 ```
 
-**Get the `hax` command globally** so it's available everywhere:
+**Point the `hax` command at your checkout** so it runs the code you are changing:
 ```bash
-npm install @haxtheweb/create --global
+npm run build
+npm link
 ```
+Run `npm run build` again after each change. If you only want to use the CLI, not change it, skip the clone and run `npm install @haxtheweb/create --global` instead.
 
-**Verify:** run `hax start` — you should see the interactive CLI (ASCII art via Clack) that scaffolds components and HAXsites. To work on the CLI source itself: `npm run build && node ./dist/create.js`.
+**Verify:** run `hax start` — you should see the interactive CLI (ASCII art via Clack) that scaffolds components and HAXsites.
 
 ## haxcms-php (optional)
 
@@ -120,18 +124,20 @@ git remote add upstream https://github.com/haxtheweb/haxcms-php.git
 - Apache 2.4
 
 *Container-based (recommended for most):*
-- A container runtime — [Docker](https://docs.docker.com/get-started/get-docker/), [DDEV](https://ddev.readthedocs.io/), [docksal](https://docksal.io/), [lando](https://docs.devwithlando.io/), or [vagrant](https://www.vagrantup.com/)
+- A container runtime — [Docker](https://docs.docker.com/get-started/get-docker/), [DDEV](https://ddev.readthedocs.io/), [lando](https://docs.devwithlando.io/), or [vagrant](https://www.vagrantup.com/)
 
 **Quick install (script):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/haxtheweb/haxcms-php/master/scripts/haxcmsme.sh -o haxcmsme.sh && sh haxcmsme.sh
+curl -fsSL https://raw.githubusercontent.com/haxtheweb/haxcms-php/master/scripts/haxcmsme.sh -o haxcmsme.sh && bash haxcmsme.sh
 ```
 
 **Container path (DDEV example):**
 ```bash
 ddev start
 ```
-Open the URL DDEV prints. Log in with `admin` / `admin` to confirm the CMS is working. For other runtimes use `fin init` (docksal), `lando start && lando magic` (lando), or `vagrant up` (vagrant).
+Open the URL DDEV prints. Log in with `admin` / `admin` to confirm the CMS is working. For other runtimes use `lando start && lando magic` (lando) or `vagrant up` (vagrant).
+
+**On an Ubuntu server** (24.04 or 26.04), `scripts/install/ubuntu24.04.sh` or `ubuntu26.04.sh` installs Apache and the PHP that ships with that release.
 
 For full PHP/container install instructions, see [`haxcms-php/README.md`](https://github.com/haxtheweb/haxcms-php/blob/master/README.md).
 
