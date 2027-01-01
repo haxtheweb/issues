@@ -5,12 +5,12 @@ This repository contains tools for managing and searching through all GitHub iss
 ## Quick Stats
 
 <!-- issue-stats:start (written by scripts/issue-pace.mjs) -->
-- **Total Issues**: 3,552 (as of 2026-12-25)
-- **Open Issues**: 67
-- **Closed Issues**: 3,485
-- **Issue Range**: #1 to #3570
-- **Pace (closed vs opened)**: last 7 days 42 closed / 20 opened; last 30 days 190 closed / 164 opened; 2026 YTD 1,182 closed / 1,037 opened. See [reports/2026-12-25-issue-pace.md](reports/2026-12-25-issue-pace.md) for yearly and monthly trends, label breakdowns, and issue-level sourcing. Earlier snapshots: [reports/2026-11-30-issue-pace.md](reports/2026-11-30-issue-pace.md), [reports/2026-11-17-issue-pace.md](reports/2026-11-17-issue-pace.md).
-- **Trend**: November 2026 is the strongest month on record (288 closed / 228 opened) and December to date is second for closes (148 closed / 129 opened). Open backlog fell from 85 on 2026-11-30 to 67, and the closure rate rose from 97.5% to 98.1%.
+- **Total Issues**: 3,579 (as of 2026-12-31)
+- **Open Issues**: 65
+- **Closed Issues**: 3,514
+- **Issue Range**: #1 to #3600
+- **Pace (closed vs opened)**: last 7 days 53 closed / 30 opened; last 30 days 177 closed / 156 opened; 2026 to date 1,211 closed / 1,064 opened. See [reports/2026-12-31-issue-pace.md](reports/2026-12-31-issue-pace.md) for yearly and monthly trends, label breakdowns, and issue-level sourcing. Earlier snapshots are in [reports/](reports/).
+- **Trend**: The month with the most closes on record is November 2026 (288 closed, 228 opened). December 2026 ranks #2 (177 closed, 156 opened). The open backlog is 65 (67 on 2026-12-25) and the all-time closure rate is 98.2%.
 <!-- issue-stats:end -->
 
 ## Tools Available
